@@ -1,0 +1,7 @@
+= Dashboard release notes
+
+== Change
+The dashboard now shows annual revenue and profit margin.
+
+== Review
+Before each release, the finance team checks both figures against the source CSV.

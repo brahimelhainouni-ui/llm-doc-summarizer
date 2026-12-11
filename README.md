@@ -1,90 +1,30 @@
-A simple python application that uses LLm to generate summaries from ascii(.adoc) documents.
-the project provides a small streamlit web intterface where the users can upload AsciiDoc file, clean its contents, generate an Ai powered summary , and then download the results as text file.
+# AsciiDoc Summarizer
 
-> **Note:** The live application is temporarily offline.
-> Public access has been disabled to prevent unauthorized use
-> of my personal OpenAI API key and unexpected API costs.
-> You can still run the application locally using your own
-> OpenAI API key.
+Upload a UTF-8 AsciiDoc file, generate a short summary and download it as plain text. The Python app removes heading markers and blank lines before sending the document text to OpenAI.
 
-Technologies:
+## Example
 
-Python,
-OpenAI API,
-Streamlit,
-Docker,
-Docker compose,
-python-dotenv,
-AsciiDoc.
+[View the sample document](example.adoc). It describes a dashboard update and the finance team's release check.
 
-Docker Compose is used to manage the application container and its environment configuration.
+**Illustrative summary:** The dashboard shows annual revenue and profit margin. Before each release, the finance team verifies both figures against the source CSV.
 
+You can read this example without an API key. Live summaries require your own key and may vary.
 
-Installation:
+## Run locally
 
-1. Clone the repository
+From the repository directory, install the dependencies and launch Streamlit:
 
-git clone https://github.com/brahimelhainouni-ui/llm-doc-summarizer.git
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
 
-cd llm-doc-summarizer
+For live summaries, set OPENAI_API_KEY in your environment or create a local .env file containing `OPENAI_API_KEY=your-key`. Upload example.adoc and click **Summarize**. Only upload text you intend to send to OpenAI.
 
-2. Create a virtual environment
+## Docker
 
-python -m venv venv
+Create the .env file described above, then run `docker compose up --build` and open http://localhost:8501.
 
-Activate it on Git Bash:
+## Tests
 
-source venv/Scripts/activate
-
-
-3. Install dependencies
-
-pip install -r requirements.txt
-
-API Key Setup
-
-The application requires an OpenAI API key.
-
-Create a .env file in the project directory:
-
-OPENAI_API_KEY= here your key
-
-The .env file is excluded from Git using .gitignore.
-
-dont commit your API key to GitHub.
-
-Run the Application:
-
-Start the Streamlit application with:
-
-streamlit run app.py
-
-Streamlit will open the application in your browser.
-
-Then:
-
-Upload an .adoc file.
-
-Click Summarize.
-
-Wait for the generated summary.
-
-Download the summary if needed.
-
-
-
-project Goal:
-
-This project was built as a practical introduction to:
-
-Python application development
-
-LLM API integration
-
-Document preprocessing
-
-Environment variable management
-
-Streamlit web applications
-
-Building and documenting a small end-to-end AI application.
+Run `python -m unittest -v`. The two offline tests check empty input and the path from AsciiDoc cleanup to summary output using a simulated API response. GitHub Actions runs the tests and builds the Docker image on pushes and pull requests.
