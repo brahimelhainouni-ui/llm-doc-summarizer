@@ -21,6 +21,18 @@ class SummaryTests(unittest.TestCase):
         self.assertIn("Report\nRevenue increased by 5%.", prompt)
         self.assertNotIn("= Report", prompt)
 
+    def test_remove_headings(self):
+        text = "= Title\n== Chapter"
+        result = clean_adoc_text(text)
+        self.assertEqual(result, "Title\nChapter\n")
+
+    def test_remove_empty_lines(self):
+        text = "Hello\n\n\nWorld"
+        result = clean_adoc_text(text)
+        self.assertEqual(result, "Hello\nWorld\n")
+
+    def test_clean_empty_text(self):
+        self.assertEqual(clean_adoc_text(""), "")
 
 if __name__ == "__main__":
     unittest.main()
